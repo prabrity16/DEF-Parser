@@ -1,0 +1,5 @@
+benchmarks/*.def
+benchmarks/*.lef
+benchmarks/*.lib
+__pycache__/
+*.pyc

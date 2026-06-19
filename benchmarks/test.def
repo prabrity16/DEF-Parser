@@ -1,0 +1,16 @@
+VERSION 5.8 ;
+DESIGN test ;
+
+COMPONENTS 2 ;
+- U1 NAND2_X1 + PLACED ( 100 200 ) N ;
+- U2 INV_X1   + PLACED ( 300 400 ) N ;
+END COMPONENTS
+
+NETS 1 ;
+- net1
+  ( U1 Y )
+  ( U2 A )
+;
+END NETS
+
+END DESIGN

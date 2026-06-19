@@ -1,0 +1,54 @@
+VERSION 5.8 ;
+
+DESIGN top ;
+
+UNITS DISTANCE MICRONS 1000 ;
+
+DIEAREA ( 0 0 ) ( 1000 1000 ) ;
+
+PINS 2 ;
+
+- clk
+  + NET clk
+  + DIRECTION INPUT
+  + PLACED ( 0 100 ) N ;
+
+- rst
+  + NET rst
+  + DIRECTION INPUT
+  + PLACED ( 0 200 ) N ;
+
+END PINS
+
+ROWS 1 ;
+
+ROW ROW_0 core
+    0 0
+    N
+    DO 100 BY 1
+    STEP 10 0 ;
+
+END ROWS
+
+
+TRACKS X 100 DO 200 STEP 10 LAYER metal1 ;
+TRACKS Y 100 DO 300 STEP 10 LAYER metal2 ;
+
+COMPONENTS 2 ;
+
+- U1 NAND2_X1
+  + PLACED ( 100 200 ) N ;
+
+- U2 INV_X1
+  + PLACED ( 300 400 ) N ;
+
+END COMPONENTS
+
+NETS 1 ;
+
+- net1
+  ( U1 Y )
+  ( U2 A )
+;
+
+END NETS
